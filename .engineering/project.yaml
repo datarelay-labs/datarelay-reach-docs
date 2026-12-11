@@ -1,0 +1,34 @@
+engineering_system:
+  version: "1.7.0"
+  policy_epoch: 28
+  governance_epoch: 16
+  mode: adopted
+  baseline: "ca2f8d5606774b8a642bbbd18afdca986a50d4b9"
+  ci_mode: "shared"
+  native_ci_workflows: []
+  merge_gate_status: "advisory"
+
+project:
+  name: "datarelay-reach-docs"
+  type: "docs-site"
+  maturity: "development"
+  user_facing: true
+  primary_user_surface: "browser"
+
+domains:
+  - "core"
+
+platforms:
+  - "linux"
+
+operations:
+  production_oriented: false
+  runbook_required: false
+  incident_response_required: false
+  persistent_state: false
+  runbook_paths: []
+  health_command: ""
+  backup_command: ""
+  restore_test_command: ""
+  upgrade_command: ""
+  rollback_command: ""
