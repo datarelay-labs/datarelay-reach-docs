@@ -8,3 +8,20 @@ description: "승인된 웹 애플리케이션을 탐색하고 관찰한다."
 활용 사례: SOC 케이스 증적, 제품 문서 조회, 운영 UI 확인, 보고서 자료 수집. 최종 보고서는 AI Client가 구성한다.
 
 동적 페이지, MFA, 자동화 방지 정책, 네트워크 오류 및 미지원 UI에 따라 실행이 제한될 수 있다. 캡처나 부분 응답만으로 작업 성공을 단정하지 않는다.
+
+## Hybrid 관찰 및 상호작용
+
+| 영역 | 개발 계약 |
+| --- | --- |
+| 관찰 | DOM, ARIA, 텍스트, 상태, 실제 픽셀 및 좌표; overview, interactive, content, rows, region, target, delta |
+| 상호작용 | Element Reference 및 좌표 입력; 클릭, Hover, 선택, 스크롤, 타이핑, 키 조합, 더블·우클릭, Drag, Slider |
+| 탐색 | 공개 URL, Cross-domain 링크, 인증 Context, Tab, Frame, Popup, Ready 상태 |
+| 추출 | 구조화 Row/Cell, 제한된 Pagination, 출처, 원본 이미지·문서 |
+| 캡처 | 수정 없는 PNG Viewport, Element, Region, Full-page, Tile; 가능한 경우 FHD/QHD/UHD |
+| 파일 | 원본 Bytes, MIME, 이름, 크기, 해당 시 해상도, SHA-256; 소유권 기반 512 KiB Chunk 조회 |
+
+결과는 입력 전달, 로딩, 탐색, Ready, Native 오류, 확인 불가를 구분한다. 모호하거나 만료된 Reference를 추측하지 않으며 결과 불명확한 변경을 재실행하지 않는다. 읽기 전용 캡처로 유효 Reference가 무효화되지 않아야 한다.
+
+대표 흐름: `browser_navigate` → `browser_observe` → `browser_act_ref` / `browser_act_point` → `browser_ready` → `browser_capture` → `artifact_fetch`. 정확한 스키마는 실행 시 검색하며 AI Client별 원본 파일 저장 및 활용은 별도 인수 조건이다.
+
+일반 승인 화면의 캡처에는 Masking 또는 Overlay를 적용하지 않는다. 인증정보 전용 보호 경계는 유지한다. [Universal Browser 계약](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/UNIVERSAL_BROWSER.md).

@@ -12,3 +12,21 @@ description: "Distinguish scope from verified release capability."
 | General availability | Not announced |
 
 See the [product repository](https://github.com/datarelay-labs/datarelay-reach) for source, engineering evidence and roadmap. The docs repository is a derived public explanation, not the authority for product acceptance.
+
+## Rev20 development snapshot — December 11, 2026
+
+Source snapshot: [active development commit 30c040b](https://github.com/datarelay-labs/datarelay-reach/commit/30c040b9d79cddf3178123665926ccace9be3aee) (PR #92, development branch; not a release). The most recent migration handoff records historical test evidence at 3274d38: MCP 424/424, certificate verification 94/94, browser 323/323, policy 70/70, Chromium fixtures 242 pass / 1 intentional skip. These are not fresh tests on the documentation snapshot or real-client acceptance.
+
+| Milestone | State |
+| --- | --- |
+| A1–A3 browser core, registry, capture/files | Implemented and fixture-verified in development; real-target checks remain |
+| A4 three report workflows | Full ChatGPT/Claude real-target qualification pending |
+| B ordinary input/upload/change; C complex UI | Partial implementation and fixture evidence |
+| Browser/RDP Core | Completion gate not passed |
+| M-NATIVE | After Core; not started as a plugin milestone |
+| M-RUST | Deferred; measurement-first roadmap |
+| Plugin ecosystem and Link integration | Long-term |
+
+Known open areas include restart restoration of authenticated DP sessions, real Docs image extraction and original artifact materialization, RDP GUI validation, client-specific OAuth/session checks and exact-candidate ten-user mixed-workload qualification. Formal release gates remain pending.
+
+The 10-user figure is a qualification target, not a certified capacity or SLA. Follow [Roadmap](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md) and [PR #92](https://github.com/datarelay-labs/datarelay-reach/pull/92) for current engineering evidence.

@@ -6,3 +6,14 @@ description: "그래픽 애플리케이션으로 AI 접근 범위를 넓힌다."
 원격 데스크톱 트랙은 브라우저 인터페이스만으로 접근할 수 없는 애플리케이션을 대상으로 한다. RDP는 제품 범위에 포함된다. 승인된 운영 작업에서 원격 그래픽 화면의 관찰과 상호작용을 지원하는 방향이다.
 
 프로토콜 버전, OS 호환성, 세션 복구, 입력 동작과 지원 Client는 실제 릴리즈 후보에서 확인해야 한다. 이 문서는 정식 지원 매트릭스를 선언하지 않는다.
+
+## RDP 구현 경계
+
+Reach는 **Apache Guacamole 웹 인터페이스**를 통해 Windows RDP에 접근한다. 자체 Native RDP 프로토콜 Client를 구현하는 구조가 아니다. 동일한 원격 Browser/MCP 제어, 시각 관찰, Artifact 기능을 데스크톱 GUI에 적용한다. 이 사용 모델에서는 로컬 PC에 별도 RDP Client가 필수적이지 않다.
+
+- 필요한 Guacamole 및 Windows 인증은 사용자가 수행한다.
+- 제어권 반환 후 AI가 위임받은 Browser GUI를 조작한다.
+- 추가 사용자 입력이 필요하면 동일 Context의 제어권을 요청할 수 있다.
+- GUI 입력 전달과 실제 작업 결과를 구분하고 화면 또는 독립 조회로 검증한다.
+
+실제 Guacamole/Windows GUI 인수와 제어권·세션 연속성 검증은 독립 플랫폼 완료 조건에 포함된다. 모든 RDP 환경이나 키보드/IME/Clipboard 호환성을 보장하지 않는다. [로드맵](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md).

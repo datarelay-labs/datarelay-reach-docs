@@ -12,3 +12,21 @@ description: "제품 범위와 검증된 출시 기능을 구분한다."
 | 정식 출시 | 미발표 |
 
 소스, 엔지니어링 근거 및 로드맵은 [제품 저장소](https://github.com/datarelay-labs/datarelay-reach)를 참조한다. 문서 저장소는 파생 공개 설명이며 제품 인수의 최종 권위가 아니다.
+
+## Rev20 개발 현황 — 2026년 12월 11일
+
+참조 소스: [개발 브랜치 30c040b](https://github.com/datarelay-labs/datarelay-reach/commit/30c040b9d79cddf3178123665926ccace9be3aee) (PR #92, 정식 릴리즈 아님). 최신 이전 인계에 기록된 3274d38의 과거 테스트 근거는 MCP 424/424, 인증서 94/94, Browser 323/323, Policy 70/70, Chromium Fixture 242 통과 / 의도적 Skip 1이다. 이번 문서 업데이트에서 새롭게 수행한 제품 테스트나 실제 Client 인수 결과가 아니다.
+
+| 마일스톤 | 상태 |
+| --- | --- |
+| A1–A3 Browser Core, Registry, 캡처/파일 | 개발 구현 및 Fixture 검증, 실제 대상 검증 잔여 |
+| A4 대표 보고서 3종 | ChatGPT/Claude 실제 대상 전체 인수 대기 |
+| B 일반 입력/업로드/변경; C 복잡 UI | 부분 구현 및 Fixture 근거 |
+| Browser/RDP Core | 완료 Gate 미통과 |
+| M-NATIVE | Core 이후, Plugin 마일스톤 미착수 |
+| M-RUST | 연기, 실측 기반 로드맵 |
+| Plugin 생태계 및 Link 통합 | 장기 방향 |
+
+잔여 주요 검증은 DP 로그인 세션의 재시작 후 복원, 실제 Docs 이미지 추출 및 원본 Artifact 저장, RDP GUI, Client별 OAuth/세션, 동일 후보 버전에서 10명 혼합 부하 검증이다. 공식 릴리즈 Gate는 미완료다.
+
+10명은 인수 목표이며 인증된 처리 용량이나 SLA가 아니다. [로드맵](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md)과 [PR #92](https://github.com/datarelay-labs/datarelay-reach/pull/92)의 최신 엔지니어링 근거를 참조한다.

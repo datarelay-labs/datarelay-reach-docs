@@ -8,3 +8,20 @@ The browser track targets public web navigation, search, link interaction, authe
 Typical use cases: SOC case evidence, application documentation lookup, operational UI inspection, and report inputs. The AI client assembles the final report.
 
 Dynamic pages, MFA, anti-automation controls, network failures and unsupported UI patterns can limit execution. Do not interpret a screenshot or partial response as proof of a completed action.
+
+## Hybrid observation and interaction
+
+| Surface | Development contract |
+| --- | --- |
+| Observation | DOM, ARIA, text, state, viewport pixels and geometry; overview, interactive, content, rows, region, target and delta views |
+| Interaction | Element references and coordinate actions; click, hover, select, scroll, type, key chords, double/right-click, drag and sliders |
+| Navigation | Public URLs, cross-domain links, registered authenticated contexts, tabs, frames, popups and readiness |
+| Extraction | Structured rows/cells, bounded pagination, source context, original images and documents |
+| Capture | Unmodified PNG viewport, element, region, full-page or tiles; FHD/QHD/UHD where feasible |
+| Files | Original bytes, MIME, filename, size, dimensions where applicable, SHA-256; scoped 512 KiB chunk retrieval |
+
+Output distinguishes dispatch, loading, navigation, readiness, native errors and unknown outcomes. Ambiguous or stale references must not be guessed; uncertain writes are not replayed. A screenshot or read-only capture should not invalidate valid references.
+
+Typical sequence: `browser_navigate` → `browser_observe` → `browser_act_ref` / `browser_act_point` → `browser_ready` → `browser_capture` → `artifact_fetch`. Exact tool schemas are discovered at runtime. Original file materialization in each AI client remains a separate acceptance requirement.
+
+No masking or overlay of ordinary authorized page captures. Authentication-only secret exclusions remain. See [Universal browser contract](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/UNIVERSAL_BROWSER.md).

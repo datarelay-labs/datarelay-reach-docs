@@ -6,3 +6,11 @@ description: "대상 애플리케이션의 Native 권한으로 검증된 작업�
 검증된 작업이 있는 경우 애플리케이션별 API Adapter로 그래픽 접근을 보완한다. 초기 제품 명세에는 Native 세션, 작업 검색, 구조화 결과, 센서 및 구성 관리 등 운영 업무에서 대상 권한을 활용하는 방향이 포함된다.
 
 API 호환성은 버전에 따라 달라진다. 검증된 작업 계약만 지원 기능으로 승격해야 한다. 전체 비공개 API 접근이나 공식 지원을 전제하지 않는다. 현재 제품 최우선 과제는 브라우저 접근이다.
+
+## 첫 선택적 Plugin: Stellar Cyber
+
+M-NATIVE는 독립 Browser/RDP 인수 이후 진행한다. 첫 선택적 Plugin은 기존 승인된 Native Session을 활용하는 Stellar Cyber Native API다. 로드맵에는 기존 Native Operation 66개(조회 23개, 변경 43개)와 평가 후보 32개가 있다. 이는 개발 인벤토리이며 검증된 지원 매트릭스가 아니다. 기존 작업은 합성 검증 근거가 있으며 실제 DP 인수는 남아 있다.
+
+우선 영역은 ATH, Sensor, Receiver, Parser, Threat Hunting, System 및 필요한 Case·운영 조회다. 최소 Plugin 인터페이스는 등록·Catalog, Session Binding, 조회/변경 실행 분리 및 결과 검증을 담당한다. Plugin 활성화로 대상 권한을 추가 부여하지 않는다. Core 단독과 Core+Plugin을 각각 검증해야 한다.
+
+Dynamic API Discovery, OpenAPI Import, 외부 SDK/Marketplace 및 추가 Plugin은 장기 방향이며 현재 제공 기능이 아니다. [로드맵](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md).
