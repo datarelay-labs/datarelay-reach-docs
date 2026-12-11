@@ -5,9 +5,9 @@ langs=cfg['navigation']['languages']
 assert [x['language'] for x in langs]==['en','ko']
 pages=[[p for g in l['groups'] for p in g['pages']] for l in langs]
 assert pages[1]==['ko/'+p for p in pages[0]]
-assert len(pages[0])==8
+assert len(pages[0])==9
 expected=set(sum(pages,[]))
-assert len(expected)==16
+assert len(expected)==18
 for p in expected:
     s=(root/(p+'.mdx')).read_text()
     assert s.startswith('---\n') and '\ntitle:' in s and '\ndescription:' in s, p
@@ -22,5 +22,5 @@ assert {str(p.relative_to(root))[:-4] for p in root.rglob('*.mdx')}==expected
 for p in [cfg['logo']['light'],cfg['logo']['dark'],cfg['favicon']]:
     ET.parse(root/p.lstrip('/'))
 assert cfg['name']=='DataRelay Reach'
-assert 'canonical' not in cfg['seo'].get('metatags',{})
-print('PASS: 16 bilingual pages, navigation parity, local links, MDX structure and SVG assets')
+assert cfg['seo']['metatags']['canonical']=='https://reach.datarelay.run'
+print('PASS: 18 bilingual pages, navigation parity, local links, MDX structure and SVG assets')
