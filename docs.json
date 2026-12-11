@@ -1,0 +1,120 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DataRelay Reach",
+  "description": "AI access to browser-based applications and remote desktop workflows.",
+  "colors": {
+    "primary": "#C2410C",
+    "light": "#FB923C",
+    "dark": "#C75A00"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "DataRelay",
+        "href": "https://datarelay.run/"
+      },
+      {
+        "label": "Link",
+        "href": "https://link.datarelay.run/"
+      },
+      {
+        "label": "Control",
+        "href": "https://control.datarelay.run/"
+      },
+      {
+        "label": "Grant",
+        "href": "https://grant.datarelay.run/"
+      },
+      {
+        "label": "Engineering",
+        "href": "https://engineering.datarelay.run/"
+      },
+      {
+        "type": "github",
+        "href": "https://github.com/datarelay-labs/datarelay-reach"
+      }
+    ]
+  },
+  "search": {
+    "prompt": "Search DataRelay Reach docs..."
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "en",
+        "groups": [
+          {
+            "group": "Start Here",
+            "icon": "globe",
+            "pages": [
+              "index",
+              "architecture",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Capabilities",
+            "pages": [
+              "browser",
+              "remote-desktop",
+              "application-api"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "security",
+              "status"
+            ]
+          }
+        ]
+      },
+      {
+        "language": "ko",
+        "groups": [
+          {
+            "group": "시작하기",
+            "icon": "globe",
+            "pages": [
+              "ko/index",
+              "ko/architecture",
+              "ko/getting-started"
+            ]
+          },
+          {
+            "group": "주요 기능",
+            "pages": [
+              "ko/browser",
+              "ko/remote-desktop",
+              "ko/application-api"
+            ]
+          },
+          {
+            "group": "참고",
+            "pages": [
+              "ko/security",
+              "ko/status"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "favicon": "/favicon.svg",
+  "seo": {
+    "indexing": "navigable"
+  },
+  "appearance": {
+    "default": "system",
+    "strict": false
+  }
+}

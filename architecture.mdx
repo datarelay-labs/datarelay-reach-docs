@@ -1,0 +1,19 @@
+---
+title: "Architecture"
+description: "Access layers and responsibilities."
+---
+
+```mermaid
+flowchart LR
+  A[AI client] --> B[MCP gateway]
+  B --> C[Browser session]
+  B -.-> D[Remote desktop track]
+  B -.-> E[Validated API track]
+  C --> F[Target application]
+  D -.-> G[Remote graphical application]
+  E -.-> F
+```
+
+Solid lines represent the primary browser direction; dashed lines represent additional development tracks, not release guarantees.
+
+The AI client plans the work. Reach mediates access, sessions and evidence. The target application remains authoritative for authentication, authorization and business operations. Reach is not a replacement for target RBAC or a standalone SOC reporting engine.
