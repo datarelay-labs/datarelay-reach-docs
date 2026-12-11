@@ -3,21 +3,6 @@ title: "아키텍처"
 description: "접근 계층과 책임 경계."
 ---
 
-```mermaid
-flowchart LR
-  A[AI Client] --> B[MCP Gateway]
-  B --> C[브라우저 세션]
-  B -.-> D[원격 데스크톱 트랙]
-  B -.-> E[검증 API 트랙]
-  C --> F[대상 애플리케이션]
-  D -.-> G[원격 그래픽 애플리케이션]
-  E -.-> F
-```
-
-실선은 주요 브라우저 방향, 점선은 추가 개발 트랙을 뜻하며 출시 보장이 아니다.
-
-AI Client는 업무를 계획하고 Reach는 접근·세션·증적을 중개한다. 대상 애플리케이션이 인증·권한·업무 동작의 최종 권위를 유지한다. Reach는 대상 RBAC이나 독립 SOC 보고서 엔진을 대체하지 않는다.
-
 ## 현재 기술 구조
 
 중앙 Linux 서비스에서 Node.js, Playwright, Chromium 브라우저 Worker를 사용한다. MCP Transport·서비스 인증·OAuth와 대상 애플리케이션 Native Identity는 별개다. 영속 사이트 Registry와 활성 브라우저 Context를 분리하며 등록 Profile 및 Page Handle의 소유권을 유지한다.

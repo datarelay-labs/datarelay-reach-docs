@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "DataRelay Reach",
-  "description": "AI access to browser-based applications and remote desktop workflows.",
+  "description": "Universal AI Application Access Gateway for Web, RDP, GUI and optional native APIs.",
   "colors": {
     "primary": "#C2410C",
     "light": "#FB923C",
