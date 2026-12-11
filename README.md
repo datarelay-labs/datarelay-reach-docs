@@ -6,9 +6,11 @@ Public product documentation for **DataRelay Reach** — an AI access gateway fo
 - Documentation: https://github.com/datarelay-labs/datarelay-reach-docs
 - Engineering System: https://github.com/datarelay-labs/engineering-system
 
-Mintlify, English and Korean, shared DataRelay brand. Proposed domain: `reach.datarelay.run` (not live or canonical until configured and verified).
+Mintlify, English and Korean, shared DataRelay brand. Public site: https://reach.datarelay.run/.
 
 The product repository and its verified implementation, tests and release evidence are canonical. This site is a pre-release documentation layer; it must not claim general availability or unverified client/protocol support.
+
+Product licensing is not yet published; see reference/license.mdx.
 
 Run `python3 tests/check_docs.py` for source integrity. The Mintlify rendering and public user acceptance gates are separate; see `quality/`.
 

@@ -68,7 +68,8 @@
             "group": "Reference",
             "pages": [
               "security",
-              "status"
+              "status",
+              "reference/license"
             ]
           }
         ]
@@ -97,7 +98,8 @@
             "group": "참고",
             "pages": [
               "ko/security",
-              "ko/status"
+              "ko/status",
+              "ko/reference/license"
             ]
           }
         ]
@@ -107,11 +109,14 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "/"
+    "href": "https://reach.datarelay.run/"
   },
   "favicon": "/favicon.svg",
   "seo": {
-    "indexing": "navigable"
+    "indexing": "navigable",
+    "metatags": {
+      "canonical": "https://reach.datarelay.run"
+    }
   },
   "appearance": {
     "default": "system",
