@@ -8,3 +8,13 @@ Reach는 승인된 대상 세션 및 기존 대상 권한을 활용하는 방향
 승인된 환경과 데이터 처리 정책을 준수한다. 세션 만료, 네트워크 오류, 권한 거절을 구분해야 한다. 대상의 통제를 우회하지 않는다. 기업 IAM이나 데이터 거버넌스 시스템을 대체하지 않는다.
 
 이는 설계 경계이며 보안 인증 또는 보안 인수 완료 선언이 아니다.
+
+## 서비스 및 증적 경계
+
+서비스 인증, 대상 인증, Registry/Profile 소유권, 활성 Context, Reference 및 Artifact는 구분된다. Native Login은 사용자 전용이며 Password/OTP/Session Secret을 AI 도구 인자나 텍스트 결과로 전달하지 않는다. 일반 승인 화면은 인증 필드가 있다는 이유만으로 차단하지 않고 캡처에는 Masking·Overlay를 적용하지 않는다.
+
+서비스 경계 내부의 암호화된 Browser Native Session State 저장을 허용한다. Native 만료, 로그아웃, 철회가 최종 권위를 가지며 Password Replay 및 인위적인 수명 연장은 하지 않는다. 세션 재사용은 영구 인증 보장이 아니다.
+
+공개 HTTP/HTTPS 접근에 개별 사이트 등록이 필요하지 않다. Private Network는 기존 승인 네트워크 범위 내에서 접근한다. 기존 대상·Redirect·TLS 검증을 유지하고 운영자가 승인한 정확한 인증서 Pin 예외를 전체 TLS 우회로 확대하지 않는다. 중복 RBAC, 일반 작업에 대한 추가 반복 승인 및 페이지 내부 지시를 권한으로 취급하지 않는다. 중요 변경에는 적용되는 사용자 승인과 Native Readback을 유지한다.
+
+[보안 계약](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/SECURITY.md) · [제품 명세](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/PRODUCT_SPEC.md).

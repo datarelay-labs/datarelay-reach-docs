@@ -3,6 +3,27 @@ version: 1
 setup_command: ""
 
 paths:
+  "*.mdx":
+    domains:
+      - "core"
+  "ko/**":
+    domains:
+      - "core"
+  "docs.json":
+    domains:
+      - "core"
+  "logo/**":
+    domains:
+      - "core"
+  "favicon.svg":
+    domains:
+      - "core"
+  "quality/**":
+    domains:
+      - "core"
+  "README.md":
+    domains:
+      - "core"
   "tests/**":
     domains:
       - "core"

@@ -3,17 +3,25 @@ title: "Architecture"
 description: "Access layers and responsibilities."
 ---
 
+## Current technical direction
+
+The browser worker uses Node.js, Playwright and Chromium on a centrally hosted Linux service. MCP transport, service identity and OAuth are separate from the target application's native identity. A durable site registry is separate from live browser contexts; registered profiles and page handles retain independent ownership.
+
 ```mermaid
-flowchart LR
-  A[AI client] --> B[MCP gateway]
-  B --> C[Browser session]
-  B -.-> D[Remote desktop track]
-  B -.-> E[Validated API track]
-  C --> F[Target application]
-  D -.-> G[Remote graphical application]
-  E -.-> F
+flowchart TD
+  AI[External AI client] --> MCP[MCP gateway]
+  MCP --> W[Workspace and session lifecycle]
+  W --> B[Playwright / Chromium]
+  W --> A[Scoped artifact store]
+  B --> Web[Public and authenticated web apps]
+  B --> G[Guacamole web GUI]
+  G --> R[Windows RDP desktop]
+  W -.-> P[Optional native API plugin]
+  P -.-> T[Product API]
+  H[Human native login viewer] --> W
 ```
 
-Solid lines represent the primary browser direction; dashed lines represent additional development tracks, not release guarantees.
+The human viewer temporarily owns input during login or another necessary human step. After Return control, the AI exclusively operates the server-side session without taking over the user's local desktop. Encrypted browser-native state persistence is permitted; target acceptance after restoration is not guaranteed.
 
-The AI client plans the work. Reach mediates access, sessions and evidence. The target application remains authoritative for authentication, authorization and business operations. Reach is not a replacement for target RBAC or a standalone SOC reporting engine.
+### Evolution
+Rust is a deferred, selective infrastructure option after the first Native API plugin. The existing Rust PoC is not a production runtime. Browser and Guacamole execution remain in Node.js/Playwright/Chromium; migration requires measured benefit and parity. [Design](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/DESIGN.md) · [Roadmap](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md).

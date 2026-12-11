@@ -6,3 +6,14 @@ description: "Extend AI access to graphical applications."
 The remote desktop track addresses applications that cannot be reached through a browser interface alone. RDP is within the product scope. Remote graphical observation and interaction are intended to support authorized operational workflows.
 
 Protocol versions, operating-system compatibility, session restoration, input behavior and supported clients must be confirmed against a specific release candidate. No GA support matrix is asserted here.
+
+## RDP implementation boundary
+
+Reach accesses Windows RDP via the **Apache Guacamole web interface**, not a native RDP protocol implementation. The same remote browser/MCP control, visual observation and artifacts serve the desktop GUI. No separate RDP client is required on the user's local machine for this intended workflow.
+
+- Human completes Guacamole and Windows authentication where needed.
+- AI operates the delegated browser GUI after hand-back.
+- Further human input can be requested in the same context without reopening it solely for authentication.
+- GUI actions require visible or independently verified outcomes; dispatch is not success.
+
+Real Guacamole/Windows GUI qualification and control/session continuity are still part of the standalone platform gate. No claims of universal RDP, keyboard/IME or clipboard compatibility across platforms. [Roadmap](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/ROADMAP.md).

@@ -10,3 +10,14 @@ description: "Prepare for an authorized development evaluation."
 5. Start with a read-only navigation and evidence-capture task, then verify results.
 
 ChatGPT and Claude are development targets. Exact supported client versions, connection parameters and installation steps will be published with verified candidates.
+
+## Connection and control model
+
+1. Connect once using the administrator-provided MCP resource.
+2. For public HTTP/HTTPS pages, navigate directly without per-site registration. For login-required applications, register one or several sites and choose the intended account.
+3. The gateway reuses a valid session or supplies a temporary Native Login link. Sign in directly to the target, including MFA/SSO where supported; never paste credentials into the AI chat.
+4. Select Return control. The AI can now observe and interact with the same remote context. The user can continue independent local work.
+5. If a later task needs human interaction, request control of the existing context, then return it. Reauthenticate only when necessary.
+6. Verify results before treating a dispatched action as success. Close an active context or revoke/logout when appropriate.
+
+Typical development tools: `site_list`, `site_add`, `site_login`, `site_request_control`, `browser_navigate`, `browser_observe`, `browser_capture`, `artifact_fetch`. Runtime discovery is authoritative; refresh the MCP connector after schema updates. Exact deployment endpoints are not published here. [Specification](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/PRODUCT_SPEC.md).

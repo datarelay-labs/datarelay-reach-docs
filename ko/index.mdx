@@ -1,6 +1,6 @@
 ---
 title: "DataRelay Reach"
-description: "AI를 위한 웹 애플리케이션 및 원격 데스크톱 접근."
+description: "Web, RDP, GUI 및 선택적 Native API를 위한 Universal AI Application Access Gateway."
 ---
 
 DataRelay Reach는 MCP를 통해 AI Client를 애플리케이션 인터페이스에 연결하는 제품이다. 애플리케이션마다 별도 통합을 구축하지 않고 기존에 승인된 사용자 세션으로 화면을 탐색하고 증적을 수집하며 운영 업무를 지원하는 것이 목표다.
@@ -19,3 +19,24 @@ DataRelay Reach는 MCP를 통해 AI Client를 애플리케이션 인터페이스
 ## 제품군
 
 Reach는 애플리케이션 인터페이스 접근, DataRelay Link는 관리 호스트와 시스템 접근에 집중한다. 통합 접근 게이트웨이는 장기 방향이며 현재 통합을 보장하지 않는다.
+
+## 제품 정의 — Rev20
+
+**Universal AI Application Access Gateway.** Reach는 외부 AI Client를 위한 독립적인 범용 접근 플랫폼이다. 하나의 MCP 연결로 브라우저 상호작용, 인증된 애플리케이션 세션, 구조화 콘텐츠와 원본 증적을 제공하는 것이 목표다. Guacamole 기반 Windows RDP로 데스크톱 GUI 접근을 확장한다. Core는 제품 Plugin 없이 독립 동작해야 한다.
+
+| 원칙 | 의미 |
+| --- | --- |
+| Native First | 대상의 기존 인증과 RBAC 사용 |
+| Browser First | 브라우저 사용에 제품 API가 필수 아님 |
+| Product Agnostic | Core에 제품별 업무 로직 없음 |
+| Functionality First | 최적화보다 관찰·상호작용 정확성 우선 |
+| API Optimized | 검증된 선택적 API 작업으로 GUI 접근 보완 |
+
+업무 계획, 상관분석 및 보고서 작성은 외부 AI의 책임이다. Reach 내부에는 LLM, SOC 조사 엔진, 보고서 생성기가 없다.
+
+### 대표 활용 업무
+- 기술 조사: 제품 문서 검색 및 텍스트·이미지·PDF 추출.
+- 보안 조사: Alert/Case, 타임라인, Observable 확인 및 원본 증적 수집.
+- 운영 상태 점검: Dashboard, Sensor, Connector, System 확인.
+
+이는 제품 인수 시나리오이며 내장 자동화 워크플로가 아니다. [제품 헌장](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/PROJECT_CHARTER.md) 참조.

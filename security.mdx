@@ -8,3 +8,13 @@ Reach is intended to use authorized target sessions and existing target permissi
 Use approved environments and data-processing policies. Session expiration, network errors and authorization failures must remain distinguishable. Do not bypass target controls. The product does not replace enterprise identity, access or data governance systems.
 
 These are design boundaries, not a certification or a claim of completed security acceptance.
+
+## Service and evidence boundary
+
+Service identity, target identity, registry/profile ownership, live context, references and artifacts are distinct. Human-only sign-in protects password/OTP/session secrets from AI tool arguments and text outputs. Ordinary authorized pages are not blocked simply because a credential field exists; their rendered captures remain unmodified, without masking or overlays.
+
+Encrypted at-rest browser-native session state is permitted within the service boundary. Native expiry, logout and revocation are authoritative; no password replay or artificial lifetime extension. Session reuse is not a promise of permanent authentication.
+
+Public HTTP/HTTPS access requires no individual site registration. Private-network access remains within existing authorized network scope. Existing destination, redirect and TLS validation applies; an operator-approved exact certificate pin is not blanket TLS bypass. No duplicate RBAC, extra ordinary-task approvals or embedded content instructions treated as authority. Consequential operations retain applicable user authorization and native readback.
+
+[Security contract](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/SECURITY.md) · [Specification](https://github.com/datarelay-labs/datarelay-reach/blob/30c040b9d79cddf3178123665926ccace9be3aee/docs/PRODUCT_SPEC.md).
