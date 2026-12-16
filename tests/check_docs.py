@@ -18,6 +18,9 @@ for p in expected:
     assert s.count('<Card ')==s.count('</Card>'),p
     assert s.count('<CardGroup ')==s.count('</CardGroup>'),p
     assert s.count('<Warning>')==s.count('</Warning>'),p
+    assert s.count('DataRelay Source Available License 2.0')==1,p
+    assert ('아직 효력 없음' if p.startswith('ko/') else 'not yet effective') in s,p
+    assert ('/ko/reference/license)' if p.startswith('ko/') else '/reference/license)') in s,p
 assert {str(p.relative_to(root))[:-4] for p in root.rglob('*.mdx')}==expected
 for p in [cfg['logo']['light'],cfg['logo']['dark'],cfg['favicon']]:
     ET.parse(root/p.lstrip('/'))
