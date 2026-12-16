@@ -96,7 +96,7 @@ scenarios:
     release_gate: true
 
   - id: DOCS-PORTFOLIO-001
-    name: Bilingual four-layer product portfolio
+    name: Bilingual four-dimension product portfolio
     level: static
     domains:
       - core
