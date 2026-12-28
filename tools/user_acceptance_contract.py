@@ -29,9 +29,17 @@ class ContractError(ValueError):
     pass
 
 
+def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    # json.loads keeps the last repeated key, which could hide a recorded failure.
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ContractError("DUPLICATE_JSON_KEY")
+    return value
+
+
 def _load_json(path: Path, label: str) -> dict[str, Any]:
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
     except (OSError, json.JSONDecodeError) as exc:
         raise ContractError(f"{label}_INVALID_JSON") from exc
     if not isinstance(value, dict):
@@ -286,7 +294,7 @@ def _automated_reasons(data: dict[str, Any], root: Path, head: str) -> list[str]
         content = _clean_committed_bytes(root, head, inventory_path)
         if hashlib.sha256(content).hexdigest() != auto["inventory_sha256"]:
             return reasons + ["AUTOMATED_E2E_INVENTORY_SHA256_MISMATCH"]
-        inventory = json.loads(content)
+        inventory = json.loads(content, object_pairs_hook=_unique_keys)
     except (ContractError, UnicodeError, ValueError):
         return reasons + ["AUTOMATED_E2E_COMMITTED_INVENTORY_UNAVAILABLE"]
     if not isinstance(inventory, dict) or type(inventory.get("version")) is not int or inventory["version"] != 1:
@@ -399,6 +407,28 @@ def _structural_reasons(
     return reasons
 
 
+def _acting_user_reasons(data: dict[str, Any], auditor: str, disabled: Any) -> list[str]:
+    """Who performed the direct missions, when that is not the final auditor."""
+    acting = data.get("acting_user")
+    if acting is None:
+        return []
+    mode = data.get("user_execution_mode", "AI_DIRECT")
+    scenarios = (data.get("automated_e2e_evidence") or {}).get("scenarios", [])
+    has_direct_missions = mode == "AI_DIRECT" or (
+        mode == AUTO_MODE and any(item["execution"] == "AI_DIRECT" for item in scenarios)
+    )
+    reasons = []
+    if not has_direct_missions:
+        reasons.append("ACTING_USER_WITHOUT_DIRECT_MISSION")
+    if acting["runtime"] == auditor:
+        reasons.append("ACTING_USER_NOT_SEPARATE")
+    if acting["runtime"] in disabled:
+        reasons.append("ACTING_USER_RUNTIME_DISABLED")
+    if not acting["audit_reference"].strip():
+        reasons.append("ACTING_USER_AUDIT_REFERENCE_MISSING")
+    return reasons
+
+
 def validate_gate(
     path: Path,
     root: Path,
@@ -437,11 +467,13 @@ def validate_gate(
         reasons.extend(_automated_reasons(data, root, current_head))
     try:
         profile_text = str(_git(root, "show", f"{current_head}:{PROFILE_PATH}"))
-        selected_runtime = str(load_profile_text(profile_text)["runtime"]["primary"])
+        profile_runtime = load_profile_text(profile_text)["runtime"]
+        selected_runtime = str(profile_runtime["primary"])
     except ProfileError as exc:
         raise ContractError(f"EXECUTION_PROFILE_UNAVAILABLE:{exc}") from exc
     if data.get("runtime") != selected_runtime:
         reasons.append("EXECUTION_PROFILE_RUNTIME_MISMATCH")
+    reasons.extend(_acting_user_reasons(data, selected_runtime, profile_runtime["disabled"]))
     if reasons:
         raise ContractError("GATE_STRUCTURAL_BLOCK:" + ",".join(reasons))
     return data
@@ -502,6 +534,8 @@ def main() -> int:
             print(f"RUN_ID={data['run_id']}")
             print(f"CANDIDATE_HEAD={data['candidate_head']}")
             print("EXECUTOR_PROVENANCE=UNVERIFIED")
+            if "acting_user" in data:
+                print(f"ACTING_USER_CLAIM={data['acting_user']['runtime']}")
             if data.get("user_execution_mode") == "HUMAN_OWNER_WITH_CHATGPT_AUDIT":
                 print("USER_EXECUTION_MODE=HUMAN_OWNER_WITH_CHATGPT_AUDIT")
                 print("HUMAN_OWNER_ATTESTATION=UNVERIFIED")
