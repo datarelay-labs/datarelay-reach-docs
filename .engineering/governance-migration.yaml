@@ -1,0 +1,11 @@
+contract_version: 2
+from_governance_epoch: 16
+to_governance_epoch: 17
+base_sha: e7780aa0570f63e096263633c89c76122cba1bca
+requires_exact_head_validate: true
+automation_eligible: false
+rationale: Managed adoption upgrade ca2f8d5606774b8a642bbbd18afdca986a50d4b9 -> 2f2c94eb2dd466afb7ac9677d58e0cd2362bef00
+  changes canonical governance root surfaces.
+changed_surfaces:
+- path: tools/governance_floor.py
+  head_blob_sha: d6b2cb62b8549988f225df7cd2f5ec3d40fa2c75
